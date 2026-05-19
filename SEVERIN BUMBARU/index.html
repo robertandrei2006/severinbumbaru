@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <link href='https://fonts.googleapis.com/css?family=Nunito Sans' rel='stylesheet'>
+    <link rel="stylesheet" href="style/main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEVERIN BUMBARU</title>
+</head>
+
+<body>
+    <a href="#continut-principal" class="skip-link">Sari la continut principal</a>
+    <div id="anunt-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <header>
+        <div class="primaria">
+            <h1 class="prim">PRIMARIA MUNICIPIULUI GALATI</h1>
+            <span></span>
+        </div>
+        <img src="Assets/logo-bottom.jpg" style="filter: invert(100%); height: 4rem;" alt="">
+        <nav aria-label="Meniu principal">
+            <ul>
+                <li><a href="#" id="nav-acasa" class="activ" onclick="navigheaza('acasa'); return false;"
+                        aria-current="page">Acasa</a></li>
+                <li><a href="#" id="nav-raporteaza" onclick="navigheaza('raporteaza'); return false;">Raporteaza</a>
+                </li>
+                <li><a href="#" id="nav-status" onclick="navigheaza('status'); return false;">Sesizari</a></li>
+                <li><a href="#" id="nav-dashboard" onclick="navigheaza('dashboard'); return false;"
+                        aria-label="Dashboard reprezentant primarie">Reprezentant</a></li>
+            </ul>
+        </nav>
+        </nav>
+    </header>
+    <section id="pagina-acasa" class="pagina activa" aria-label="Pagina principala">
+        <div class="banner" role="banner">
+            <div class="banner-inner">
+                <h1>Bine ai venit pe platforma de raportare a problemelor</h1>
+                <p>Sesizarile tale vor ajunge rapid la echipele responsabile.</p>
+                <p style="margin-bottom: 2.5rem;">Urmareste statutul rapoartelor tale in timp real.</p>
+                <a href="#" class="btn btn-primar" onclick="navigheaza('raporteaza'); return false;">
+                    <span aria-hidden="true">＋</span> Raporteaza
+                </a>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="grid-stats" role="region" aria-label="Statistici rapoarte">
+                <div class="stat-card">
+                    <div class="label">Sesizari totale:</div>
+                    <div class="numar" id="stat-total" aria-label="Sesizari totale:">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Sesizari rezolvate:</div>
+                    <div class="numar" id="stat-rezolvate" aria-label="Sesizari rezolvate:">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Sesizari in lucru:</div>
+                    <div class="numar" id="stat-in-lucru" aria-label="Sesizari in lucru:">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Timp mediu rezolvare:</div>
+                    <div class="numar" id="stat-timp" aria-label="Timp mediu rezolvare">72h</div>
+                </div>
+            </div>
+            <h2 class="sectiune-titlu">Sesizari recente in oras</h2>
+            <span class="span-line"></span>
+            <div id="lista-publica" class="lista-rapoarte" role="list" aria-label="Sesizari recente"></div>
+        </div>
+    </section>
+    <!--Sectiunea de raportare a problemelor-->
+    <section id="pagina-raporteaza" class="pagina" aria-label="Formular raportare problema">
+        <main>
+            <div class="main-raporteaza">
+                <section class="raporteaza" id="raporteaza">
+                    <h2>Raporteaza o problema</h2>
+                    <h5>Vor fi preluate in maximum 24h de la raportare</h5>
+                    <form id="form-raporteaza" action="#" method="post">
+                        <label for="nume">Nume:</label>
+                        <input type="text" id="nume" name="nume" placeholder="John Doe" required>
+                        <span id="nume-err" class="eroare" role="alert" aria-live="assertive">⚠ Introduceti numele
+                            complet</span>
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="user@example.com" required>
+                        <span id="email-err" class="eroare" role="alert" aria-live="assertive">⚠ Email invalid</span>
+                        <label for="tel">Telefon:</label>
+                        <input type="tel" id="tel" name="phone" placeholder="0721 123 456" required>
+                        <span id="tel-err" class="eroare" role="alert" aria-live="assertive">⚠ Introduceti numarul de
+                            telefon</span>
+                        <select id="categorie" name="categorie" required>
+                            <option value="" disabled selected>Alege categoria problemei</option>
+                            <option value="Drumuri/Trotuare/Trafic">Drumuri/Trotuare/Trafic</option>
+                            <option value="Iluminat Public">Iluminat Public</option>
+                            <option value="Salubritate/Mediu">Salubritate/Mediu</option>
+                            <option value="Parcuri/Mobilier Urban">Parcuri/Mobilier Urban</option>
+                            <option value="Apa/Canalizare">Apa/Canalizare</option>
+                            <option value="Diverse">Diverse</option>
+                        </select>
+                        <span id="categorie-err" class="eroare" role="alert" aria-live="assertive">⚠ Selectati o
+                            categorie</span>
+                        <label for="adresa">Adresa:</label>
+                        <input type="text" id="adresa" name="adresa" placeholder="str. Exemple nr. 1" required>
+                        <span id="adresa-err" class="eroare" role="alert" aria-live="assertive">⚠ Introduceti o adresa
+                            valida</span>
+                        <label for="coordonate" id="Coords">Coordonate: </label>
+                        <input type="hidden" id="coordonate" name="coordonate">
+                        <span id="coords-err" class="eroare" role="alert" aria-live="assertive">⚠ Selectati o locatie pe
+                            harta</span>
+                        <label for="descriere">Descrierea problemei:</label>
+                        <textarea class="form-problema" id="descriere" name="descriere" minlength="20" maxlength="500"
+                            placeholder="Descrieti problema."></textarea>
+                        <span id="descriere-err" class="eroare" role="alert" aria-live="assertive">⚠ Descrierea
+                            problemei
+                            este prea scurta</span>
+                        <div class="form-group span2">
+                            <label>Fotografii</label>
+                            <div class="upload-zona" role="button" tabindex="0"
+                                aria-label="Adaugati fotografii ale problemei"
+                                onclick="document.getElementById('foto').click()"
+                                onkeydown="if(event.key==='Enter'||event.key===' '){document.getElementById('foto').click()}">
+                                <span class="upload-icon" aria-hidden="true">📷</span>
+                                <span>Click sau apasati Enter pentru a adauga fotografii</span>
+                                <br><small style="color:var(--gri-hint);">JPG, PNG, max 5MB</small>
+                                <input type="file" id="foto" accept="image/*" multiple
+                                    aria-label="Selectati fotografii">
+                            </div>
+                            <div id="preview-foto"
+                                style="display:flex; gap:.5rem; align-items: center; justify-content: center; flex-wrap:wrap; margin-top:.5rem;">
+                            </div>
+                            <span id="foto-err" class="eroare" role="alert" aria-live="assertive">⚠ Selectati o
+                                fotografie</span>
+                        </div>
+                        <button type="submit">Trimite</button>
+                        <button type="reset" onclick="resetForm()">
+                            Anuleaza
+                        </button>
+                    </form>
+                    <div id="succes-raport" role="status" aria-live="polite" aria-atomic="true"
+                        style="display:none; padding:1rem 1.25rem; background:var(--verde-bg); border:2px solid var(--verde); border-radius:var(--raza); color:var(--verde); font-weight:500; margin-bottom:1.5rem;">
+                        ✅ Sesizarea ta a fost inregistrata! ID: <strong id="succes-id"></strong>. Poti urmari statusul
+                        in
+                        sectiunea "Sesizari".
+                    </div>
+
+                </section>
+                <div id="map"></div>
+                <input type="hidden" id="lat" name="lat">
+                <input type="hidden" id="lng" name="lng">
+            </div>
+        </main>
+    </section>
+
+    <section id="pagina-status" class="pagina" aria-label="Sesizarile mele si notificari">
+        <div class="container">
+            <h2 class="sectiune-titlu" style="margin:0;">Sesizari</h2>
+            <div
+                style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom: 1rem;">
+                <span id="filtru-hint" class="hint-text" style="display:block;">Introduceti ID-ul
+                    folosit la inregistrare pentru a vedea sesizarile voastre</span>
+                <div style="display:flex; gap:.5rem; align-items:center;">
+                    <label for="filtru-id" style="font-size:.875rem; font-weight:600;">Filtreaza dupa id:</label>
+                    <input type="text" id="filtru-id" placeholder="ID-ul raportului" class="input-ID"
+                        aria-describedby="filtru-hint" oninput="filtreazaSesizari()">
+                </div>
+            </div>
+            <span class="span-line"></span>
+
+            <div id="lista-status" class="lista-rapoarte" role="list" aria-label="Lista sesizarilor tale"></div>
+        </div>
+    </section>
+    <section id="pagina-login" class="pagina" aria-label="Autentificare reprezentant">
+        <main>
+            <div class="main-raporteaza">
+                <section class="raporteaza">
+                    <h2>Autentificare</h2>
+                    <h5>Acces limitat pentru personalul primariei</h5>
+                    <form id="form-login" action="#" method="post">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" name="email" placeholder="admin@primarie.ro" required>
+
+                        <label for="login-parola">Parola:</label>
+                        <input type="password" id="login-parola" name="parola" placeholder="Introdu parola" required>
+
+                        <span id="login-eroare" class="eroare" role="alert" aria-live="assertive"
+                            style="margin-top: .5rem; text-align: center;">
+                            ⚠ Credentiale invalide. Verifica emailul ai parola.
+                        </span>
+
+                        <button type="submit">Autentificare</button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </section>
+    <section id="pagina-dashboard" class="pagina" aria-label="Dashboard reprezentant primarie">
+        <div class="banner-dashboard" role="banner">
+            <div class="banner-inner-dashboard">
+                <h1>Dashboard</h1>
+                <h2>Reprezentant primarie</h2>
+            </div>
+        </div>
+        <div class="container">
+            <div class="dashboard-layout">
+
+                <aside aria-label="Meniu dashboard">
+                    <nav class="sidebar-nav" style="margin-bottom: 1rem;" aria-label="Filtre sesizari">
+                        <button class="activ btn-reprezentant" id="btn-nav-toate" onclick="filtruDash('toate')">📋 Toate
+                            sesizarile <span class="numar-badge" id="badge-toate">0</span></button>
+                        <button class="btn-reprezentant" onclick="filtruDash('nou')">🆕 Noi <span class="numar-badge"
+                                id="badge-noi">0</span></button>
+                        <button class="btn-reprezentant" onclick="filtruDash('preluat')">🔄 in lucru <span
+                                class="numar-badge" id="badge-lucru">0</span></button>
+                        <button class="btn-reprezentant" onclick="filtruDash('rezolvat')">✅ Rezolvate <span
+                                class="numar-badge" id="badge-rezolvate">0</span></button>
+                        <button class="btn-reprezentant" id="btn-nav-mesaje" onclick="arataMesajeDepartamente()">🏢
+                            Mesaje Dept. <span class="numar-badge" id="badge-mesaje">0</span></button>
+                        <button class="btn-reprezentant" onclick="deconectare()">🚪 Deconectare</button>
+
+                        <div style="height: 1px; background: var(--gri-border); margin: .5rem;"></div>
+
+                    </nav>
+                </aside>
+
+                <div class="dashboard-main" role="main">
+
+                    <div id="view-sesizari">
+                        <div class="dash-header"
+                            style="display:flex; flex-direction:column; gap:1rem; margin-bottom: 1.5rem;">
+                            <div
+                                style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+                                <h2 style="margin:0;">Sesizari cetateni</h2>
+                                <span class="span-line"></span>
+                            </div>
+                            <div
+                                style="display:flex; gap:1rem; flex-wrap:wrap; background: var(--alb); padding: 1rem; border-radius: var(--raza); border: 1px solid var(--gri-border);">
+                                <div style="display:flex; flex-direction:column; gap:.3rem; flex:1; min-width: 200px;">
+                                    <label for="filtru-dash-id" style="font-size:.85rem; font-weight:bold;">Cauta
+                                        ID:</label>
+                                    <input type="text" id="filtru-dash-id" placeholder="Ex: SES-001" class="input-ID"
+                                        oninput="redareDashboard(filtruActiv)"
+                                        style="padding: .5rem; border: 1px solid var(--gri-border); border-radius: var(--raza); width: 100%;">
+                                </div>
+                                <div style="display:flex; flex-direction:column; gap:.3rem; flex:1; min-width: 200px;">
+                                    <label for="filtru-dash-categorie"
+                                        style="font-size:.85rem; font-weight:bold;">Filtreaza categorie:</label>
+                                    <select id="filtru-dash-categorie" onchange="redareDashboard(filtruActiv)"
+                                        style="padding: .5rem; border: 1px solid var(--gri-border); border-radius: var(--raza); width: 100%; font-family: 'Nunito Sans';">
+                                        <option value="toate">Toate categoriile</option>
+                                        <option value="Drumuri/Trotuare/Trafic">Drumuri/Trotuare/Trafic</option>
+                                        <option value="Iluminat Public">Iluminat Public</option>
+                                        <option value="Salubritate/Mediu">Salubritate/Mediu</option>
+                                        <option value="Parcuri/Mobilier Urban">Parcuri/Mobilier Urban</option>
+                                        <option value="Apa/Canalizare">Apa/Canalizare</option>
+                                        <option value="Diverse">Diverse</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="afisari"><span
+                                style="font-size:.875rem; color:var(--gri-hint); justify-self: right;"
+                                id="nr-afisate"></span></div>
+                        <div id="lista-dashboard" class="lista-rapoarte" role="list"></div>
+                    </div>
+
+                    <div id="view-mesaje-dept" style="display: none;">
+                        <div class="dash-header"
+                            style="display:flex; flex-direction:column; gap:1rem; margin-bottom: 1.5rem;">
+                            <h2 style="margin:0;">Raspunsuri Departamente</h2>
+                            <span class="span-line"></span>
+                            <div
+                                style="display:flex; gap:1rem; flex-wrap:wrap; background: var(--alb); padding: 1rem; border-radius: var(--raza); border: 1px solid var(--gri-border);">
+                                <div style="display:flex; flex-direction:column; gap:.3rem; flex:1; min-width: 200px;">
+                                    <label for="filtru-mesaje-id" style="font-size:.85rem; font-weight:bold;">Cauta ID
+                                        Sesizare:</label>
+                                    <input type="text" id="filtru-mesaje-id" placeholder="Ex: SES-001" class="input-ID"
+                                        oninput="redareMesajeDept()"
+                                        style="padding: .5rem; border: 1px solid var(--gri-border); border-radius: var(--raza); width: 100%;">
+                                </div>
+                                <div style="display:flex; flex-direction:column; gap:.3rem; flex:1; min-width: 200px;">
+                                    <label for="filtru-dept-nume" style="font-size:.85rem; font-weight:bold;">Filtreaza
+                                        Departament:</label>
+                                    <select id="filtru-dept-nume" onchange="redareMesajeDept()"
+                                        style="padding: .5rem; border: 1px solid var(--gri-border); border-radius: var(--raza); width: 100%;">
+                                        <option value="toate">Toate departamentele</option>
+                                        <option value="Politia Locala">Politia Locala</option>
+                                        <option value="Domeniul Public (ADP)">Domeniul Public (ADP)</option>
+                                        <option value="Salubritate">Salubritate</option>
+                                        <option value="Apa Canal">Apa Canal</option>
+                                        <option value="Spatii Verzi">Spatii Verzi</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="lista-mesaje-dept" class="lista-rapoarte" role="list"></div>
+                    </div>
+
+                </div>
+            </div>
+    </section>
+
+    <footer>
+        <div class="container_alt container_vis">
+            <div class="foocol first">
+                <div class="footer-logo">
+                    <a class="logo" href="/" style="padding-right: 2rem;">
+                        <img class="tranz lazyloaded" src="Assets/logo-bottom.jpg" alt="Primaria Municipiului Galati">
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container_vis">
+            <div id="footop" class="footop-populated">
+                <h2 class="footer_text">Primaria Municipiului Galati</h2>
+            </div>
+        </div>
+    </footer>
+    <div class="toast-container"
+        style="position: fixed; bottom: 1rem; right: 1rem; z-index: 999; display: flex; flex-direction: column; gap: 0.5rem;">
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        let map;
+        let marker;
+
+        function initMap() {
+            const galati = { lat: 45.435, lng: 28.053 };
+            map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 14,
+                center: galati,
+                clickableIcons: false,
+                streetViewControl: false,
+                mapTypeControl: false
+            });
+
+            map.addListener("click", (e) => {
+                const coords = e.latLng;
+                if (marker) {
+                    marker.setPosition(coords);
+                } else {
+                    marker = new google.maps.Marker({
+                        position: coords,
+                        map: map,
+                        animation: google.maps.Animation.DROP
+                    });
+                }
+                gasesteAdresa(coords.lat(), coords.lng());
+            });
+        }
+
+        function gasesteAdresa(lat, lng) {
+            document.getElementById('lat').value = lat;
+            document.getElementById('lng').value = lng;
+            const coordString = lat.toFixed(6) + ", " + lng.toFixed(6);
+            document.getElementById('coordonate').value = coordString;
+            document.getElementById('Coords').textContent = 'Coordonate: ' + coordString;
+
+            const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&addressdetails=1`;
+
+            fetch(url, {
+                headers: { 'Accept-Language': 'ro-RO' }
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.address) {
+                        const a = data.address;
+                        const strada = a.road || a.pedestrian || a.suburb || "";
+                        const numar = a.house_number || "";
+                        const oras = a.city || a.town || a.village || "Galati";
+
+                        let adresaFinala = strada + (numar ? " " + numar : "") + (strada ? ", " : "") + oras;
+                        document.getElementById("adresa").value = adresaFinala;
+                    }
+                })
+                .catch(err => console.error("Eroare Nominatim:", err));
+        }
+    </script>
+    <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titlu"
+        onclick="inchideModal(event)">
+        <div class="modal" tabindex="-1" id="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-titlu">Detalii sesizare</h3>
+                    <div id="modal-badge" style="margin-top:.3rem;"></div>
+                </div>
+                <button class="modal-close" onclick="inchideModal()" aria-label="inchide detalii sesizare">✕</button>
+            </div>
+            <div class="modal-body">
+                <dl id="modal-detalii"></dl>
+
+                <div
+                    style="margin: 1rem 0; padding: 1rem; background: var(--albastru-bg); border: 1px solid var(--albastru-deschis); border-radius: var(--raza);">
+                    <h3 style="color: var(--albastru); margin-bottom: .5rem; font-size: 1rem;">🏢 Trimitere catre
+                        departament</h3>
+                    <div style="display: flex; gap: .5rem; align-items: center; flex-wrap: wrap;">
+                        <select id="modal-select-departament"
+                            style="padding: .5rem; border-radius: var(--raza); border: 1px solid var(--gri-border); flex: 1; min-width: 200px;">
+                            <option value="" disabled selected>Alege departamentul...</option>
+                            <option value="Politia Locala">Politia Locala</option>
+                            <option value="Domeniul Public (ADP)">Domeniul Public (ADP)</option>
+                            <option value="Salubritate">Salubritate</option>
+                            <option value="Apa Canal">Apa Canal</option>
+                            <option value="Spatii Verzi">Spatii Verzi</option>
+                        </select>
+                        <button class="btn btn-mic btn-primar" id="btn-trimite-dept"
+                            onclick="simuleazaRaspunsDepartament()">Trimite cererea</button>
+                    </div>
+
+                    <div id="loading-departament"
+                        style="display: none; margin-top: .75rem; color: var(--galben); font-weight: bold;">
+                        ⏳ Se asteapta raspunsul de la departament...
+                    </div>
+
+                    <div id="raspuns-departament-container"
+                        style="display: none; margin-top: .75rem; padding: .75rem; background: var(--alb); border-radius: var(--raza); border-left: 4px solid var(--albastru);">
+                        <span style="font-size: .8rem; color: var(--gri-hint); font-weight: bold;">RaSPUNS
+                            DEPARTAMENT:</span>
+                        <p id="text-raspuns-departament" style="margin-top: .25rem; font-weight: 600;"></p>
+                    </div>
+                </div>
+                <div class="feedback-zona">
+                    <h3>Mesaj final pentru cetatean (feedback)</h3>
+                    <textarea class="feedback" id="modal-feedback"
+                        placeholder="Ex: Echipa tehnica a preluat sesizarea..."></textarea>
+                </div>
+            </div>
+            <div class="actiuni-modal"
+                style="display: flex; gap: .5rem; flex-wrap: wrap; padding: 1rem; background: var(--gri-bg); border-radius: 0 0 var(--raza-mare) var(--raza-mare);">
+                <button class="btn btn-mic btn-secundar" onclick="schimbaStatus('preluat')"
+                    aria-label="Marcheaza ca preluata">🔄 Preia</button>
+                <button class="btn btn-mic" style="background:var(--verde);color:#fff;"
+                    onclick="schimbaStatus('rezolvat')" aria-label="Marcheaza ca rezolvata">✅ Finalizeaza</button>
+                <button class="btn btn-mic" style="background:var(--rosu);color:#fff; margin-left: auto;"
+                    onclick="schimbaStatus('respins')" aria-label="Respinge sesizarea">✕ Respinge</button>
+            </div>
+            <script
+                src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA3EXju1xoBB1jwDjTSn3gjrKsC5cs7YAE&callback=initMap&libraries=places"
+                async defer>
+                </script>
+            <script type="text/javascript"
+                src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+            <script type="text/javascript">
+                (function () {
+                    emailjs.init("PuXHfqgIiDUto94TN");
+                })();
+            </script>
+            <script src="scripts/raporteaza.js"></script>
+</body>
+
+</html>
