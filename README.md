@@ -38,6 +38,10 @@ Proiectul a fost dezvoltat în echipă (3 persoane), acoperind integral specific
 
 Deschide fișierul `index.html` direct în browser.
 
+La secțiunea REPREZENTANT datele de login sunt:
+Email : admin@primarie.ro
+Parola : parola123
+
 ## 👥 Echipă
 
 Proiect realizat în echipă în cadrul concursului **Severin Bumbaru**.
