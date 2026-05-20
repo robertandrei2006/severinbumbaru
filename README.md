@@ -43,6 +43,8 @@ Deschide fișierul `index.html` direct în browser.
 Proiect realizat în echipă în cadrul concursului **Severin Bumbaru**.
 
 - [@robertandrei2006](https://github.com/robertandrei2006)
+- [@Asyrics](https://github.com/Asyrics)
+- 
 
 
 ## 📄 Licență
